@@ -1,0 +1,17 @@
+{
+  "name": "access-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only map of who can reach what in a 1Claw org, with the risky grants flagged",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "access-map": "src/cli.ts" },
+  "scripts": {
+    "map": "node --env-file-if-exists=.env src/cli.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/map.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.21" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}
